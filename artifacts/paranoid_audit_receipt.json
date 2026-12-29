@@ -10,9 +10,7 @@
     "con-ron",
     "lean-kernel-challenge",
     "leanchecker-paranoid",
-    "nanoda_bin",
-    "qed-leaf",
-    "qed-leaf-exec-boundary"
+    "nanoda_bin"
   ],
   "kernels_skipped": [
     "lean4lean:incompatible_olean_header_v4.37.0"
@@ -50,38 +48,14 @@
         "con-ron",
         "lean-kernel-challenge",
         "leanchecker-paranoid",
-        "nanoda_bin",
-        "qed-leaf",
-        "qed-leaf-exec-boundary"
+        "nanoda_bin"
       ],
       "kernels_skipped": [
         "lean4lean:incompatible_olean_header_v4.37.0"
       ],
       "paranoid_checked_files": 1,
       "paranoid_theorems_checked": 41,
-      "qed_leaf_status": "PASS_QED_LEAF",
-      "qed_leaf_modules_checked": 16,
       "palomar_ready": true,
-      "qed_leaf": {
-        "schema_version": "palomar.kernel7.qed_leaf.dual_ledger.v1",
-        "passed": true,
-        "verdict": "PASS_KERNEL7_QED_LEAF",
-        "outcome": "passed",
-        "pre_import_blocked": false,
-        "pre_import_initialize_clean": true,
-        "lean_env_inspected": true,
-        "lake_dirs_checked": [
-          "lean"
-        ],
-        "modules_scanned_count": 29,
-        "inspected_const_count": 501,
-        "inspected_theorem_count": 116,
-        "comparator_target_theorems": 41,
-        "comparator_found_theorems": 41,
-        "trust_critical_count": 0,
-        "cli_driver_only_count": 0,
-        "readonly_verified": true
-      },
       "trust_profile": {
         "checking_class": "C3",
         "artifact_boundary": "A",

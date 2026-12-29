@@ -61,7 +61,7 @@ private theorem p3_nat_ne_of_beq_false {a b : Nat} (h : Nat.beq a b = false) : a
   rw [ht] at h
   cases h
 
-private theorem nat_lt_of_mul_lt_mul_right {a b c : Nat} (h : a * c < b * c) : a < b := by
+private theorem p3_nat_lt_of_mul_lt_mul_right {a b c : Nat} (h : a * c < b * c) : a < b := by
   cases Nat.decLt a b with
   | isTrue hlt => exact hlt
   | isFalse hnot =>
@@ -166,7 +166,7 @@ theorem montyReduceCore_sound
         have h1 : ((x - ((x * mu) % MONTY_R) * prime) / MONTY_R) * MONTY_R < prime * MONTY_R := by
           rw [hmul, Nat.mul_comm prime MONTY_R]
           exact Nat.lt_of_le_of_lt (Nat.sub_le x _) hx
-        exact nat_lt_of_mul_lt_mul_right h1
+        exact p3_nat_lt_of_mul_lt_mul_right h1
       have hcong : (((x - ((x * mu) % MONTY_R) * prime) / MONTY_R) * MONTY_R) % prime =
                    x % prime :=
         Eq.trans
@@ -199,7 +199,7 @@ theorem montyReduceCore_sound
         have h1 : ((((x * mu) % MONTY_R) * prime - x) / MONTY_R) * MONTY_R < prime * MONTY_R := by
           rw [hdmul, Nat.mul_comm prime MONTY_R]
           exact Nat.lt_of_le_of_lt (Nat.sub_le _ x) hu_lt
-        exact nat_lt_of_mul_lt_mul_right h1
+        exact p3_nat_lt_of_mul_lt_mul_right h1
       have hd_le_p : (((x * mu) % MONTY_R) * prime - x) / MONTY_R ≤ prime :=
         Nat.le_of_lt hd_lt_p
       have hd_le_R : (((x * mu) % MONTY_R) * prime - x) / MONTY_R ≤ MONTY_R :=

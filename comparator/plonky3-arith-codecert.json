@@ -74,7 +74,7 @@
     "lean/Plonky3ArithCodeCert/Proofs/DuplexChallengerProofs.lean": "59cff51a66b46fbf80dd2a438e3c5f9c9625035aad1b91cd366d8ecad9bf1a75",
     "lean/Plonky3ArithCodeCert/Proofs/FriVerifierProofs.lean": "4c03e223deb630adab5d954d51c49dde945c678f2e8b260bb8d29cb7c31e28e5",
     "lean/Plonky3ArithCodeCert/Proofs/Mersenne31Proofs.lean": "64afe331ac896fbc22bdecdf1de84a6dadd5446ac1014e6b6c25969f891b33f3",
-    "lean/Plonky3ArithCodeCert/Proofs/Monty31Proofs.lean": "c7891a9018371dadf562ba9e60fa311ab6521b9c5752f4fbb9b2586a56107879",
+    "lean/Plonky3ArithCodeCert/Proofs/Monty31Proofs.lean": "6a7ee7155264fc6280f718bfee1f270d45b052b439c49f6e9fa06356d80d7952",
     "lean/Plonky3ArithCodeCert/Spec/DuplexChallengerModel.lean": "973e237ca646319a420bb0aae9190fc11499865d166725551d90e0bec412a7cc",
     "lean/Plonky3ArithCodeCert/Spec/FriVerifierModel.lean": "eeb4c9a5b2590e7af6fcb037fb016521dbfd06b3e3f9b1a521ff58d126c08835",
     "lean/Plonky3ArithCodeCert/Spec/Mersenne31Model.lean": "ea0756aa98f1092bd7b7e21c84179fe333c2aa7bc70e344cb0185d82627135b2",

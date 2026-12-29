@@ -38,8 +38,9 @@ fn run_witness_guard<F: FnOnce()>(token: &str, body: F) {
 }
 
 /// M1 (`patches/m01_mersenne31_accept_noncanonical_p.diff`):
-/// `Mersenne31::Deserialize` MUST reject the non-canonical zero alias `val = P = 2^31 - 1`
-/// in both human-readable JSON and fixed-width 4-byte little-endian formats.
+/// `Mersenne31::Deserialize` MUST reject the non-canonical zero alias `val = P = 2^31 - 1`.
+/// Exercises human-readable JSON deserialization; the upstream `if val < P` guard in
+/// `mersenne-31/src/mersenne_31.rs` protects both human-readable and binary deserialization paths.
 #[test]
 fn m1_mersenne31_accept_noncanonical_p() {
     const TOKEN: &str = "WITNESS_M1_MERSENNE31_NONCANONICAL_P";
@@ -117,6 +118,7 @@ fn m3_duplex_skip_output_clear_and_len_tag() {
     const TOKEN: &str = "WITNESS_M3_DUPLEX_FROZEN_HEART";
     run_witness_guard(TOKEN, || {
         type Chal = DuplexChallenger<BabyBear, ReversePermutation, DUPLEX_WIDTH, DUPLEX_RATE>;
+        let mut failures: Vec<String> = Vec::new();
 
         // Hunk 1 witness: capacity length-tag binding separates `[5]` vs `[5, 0]`.
         let mut chal_short = Chal::new(ReversePermutation);
@@ -130,9 +132,9 @@ fn m3_duplex_skip_output_clear_and_len_tag() {
         let samples_padded: Vec<BabyBear> =
             <Chal as CanSample<BabyBear>>::sample_vec(&mut chal_padded, DUPLEX_RATE);
         if samples_short == samples_padded {
-            panic!(
-                "{TOKEN}: DuplexChallenger collided on zero-padded absorb [5] vs [5, 0]: {samples_short:?}"
-            );
+            failures.push(format!(
+                "DuplexChallenger collided on zero-padded absorb [5] vs [5, 0]: {samples_short:?}"
+            ));
         }
 
         // Hunk 2 witness: `observe()` MUST invalidate `output_buffer` immediately.
@@ -142,10 +144,14 @@ fn m3_duplex_skip_output_clear_and_len_tag() {
         assert!(!chal_obs.output_buffer.is_empty(), "precondition: output_buffer populated");
         chal_obs.observe(BabyBear::from_u32(9));
         if !chal_obs.output_buffer.is_empty() {
-            panic!(
-                "{TOKEN}: DuplexChallenger::observe left {} stale element(s) in output_buffer",
+            failures.push(format!(
+                "DuplexChallenger::observe left {} stale element(s) in output_buffer",
                 chal_obs.output_buffer.len()
-            );
+            ));
+        }
+
+        if !failures.is_empty() {
+            panic!("{TOKEN}: {}", failures.join(" | "));
         }
     });
 }
@@ -165,6 +171,7 @@ fn m4_fri_allow_zero_queries_or_short_openings() {
             "{TOKEN}: clean FRI baseline fixture must verify"
         );
         assert_eq!(base.proof.commit_phase_openings.len(), 3);
+        let mut failures: Vec<String> = Vec::new();
 
         // Hunk 1 witness: zero-query FRI instance with forged final_poly MUST return `FriError::ZeroQueries`.
         let mut zero_q = base.clone();
@@ -178,9 +185,9 @@ fn m4_fri_allow_zero_queries_or_short_openings() {
         }
         match run_live_verify_fri(&zero_q) {
             Err(FriError::ZeroQueries) => {}
-            other => panic!(
-                "{TOKEN}: verify_fri bypassed ZeroQueries guard on 0-query forged proof: {other:?}"
-            ),
+            other => failures.push(format!(
+                "verify_fri bypassed ZeroQueries guard on 0-query forged proof: {other:?}"
+            )),
         }
 
         // Hunk 2 witness: truncated `commit_phase_openings` (2 < 3) MUST return `CommitPhaseOpeningsCountMismatch`.
@@ -188,9 +195,13 @@ fn m4_fri_allow_zero_queries_or_short_openings() {
         short_op.proof.commit_phase_openings.pop();
         match run_live_verify_fri(&short_op) {
             Err(FriError::CommitPhaseOpeningsCountMismatch { expected: 3, got: 2 }) => {}
-            other => panic!(
-                "{TOKEN}: verify_fri bypassed CommitPhaseOpeningsCountMismatch guard: {other:?}"
-            ),
+            other => failures.push(format!(
+                "verify_fri bypassed CommitPhaseOpeningsCountMismatch guard: {other:?}"
+            )),
+        }
+
+        if !failures.is_empty() {
+            panic!("{TOKEN}: {}", failures.join(" | "));
         }
     });
 }

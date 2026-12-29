@@ -4,7 +4,7 @@ import Plonky3ArithCodeCert.Spec.Types
 # Tier-2 Executable Model: `p3-mersenne-31` (`mersenne-31/src/mersenne_31.rs`)
 
 Pure-`Init` executable mirror of `Mersenne31::Deserialize`, `Mersenne31::new`,
-`as_canonical_u32`, `from_canonical_checked`, and `reduce_64` over `F_P`
+`as_canonical_u32`, `from_canonical_checked`, and canonical field arithmetic over `F_P`
 (`P = 2^31 - 1 = 2147483647`).
 -/
 
@@ -39,19 +39,6 @@ def m31AddCanonical (a b : Nat) : Nat :=
 /-- Executable mirror of `Mersenne31` field multiplication `(a * b) mod P`. -/
 def m31MulCanonical (a b : Nat) : Nat :=
   ((a % MERSENNE31_P) * (b % MERSENNE31_P)) % MERSENNE31_P
-
-/-- Executable mirror of `Mersenne31::reduce_64` followed by canonicalization (`[0, P)`). -/
-def m31Reduce64Canonical (val : Nat) : Nat :=
-  let lo := val % (MERSENNE31_P + 1)
-  let hi := val / (MERSENNE31_P + 1)
-  let sum1 := lo + hi
-  let lo2 := sum1 % (MERSENNE31_P + 1)
-  let hi2 := sum1 / (MERSENNE31_P + 1)
-  let sum2 := lo2 + hi2
-  let reduced := match Nat.ble MERSENNE31_P sum2 with
-    | true => sum2 - MERSENNE31_P
-    | false => sum2
-  m31AsCanonical reduced
 
 /-- Golden-vector evaluator for `Mersenne31` canonical deserialization (`accept` iff `raw < P`). -/
 def evalM31DeserVector (raw : Nat) : Bool :=

@@ -31,8 +31,8 @@
     <g transform="translate(32,94)">
       <rect width="408" height="96" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
       <text x="18" y="26" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#1A73E8">PALOMAR 5-KERNEL LEAN 4.37.0</text>
-      <text x="18" y="58" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700" fill="#18202C">56 Thms · 5/5 Kernels</text>
-      <text x="18" y="81" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#505D70">35 [] · 21 [propext] · 40 pins · 6/6 neg fail</text>
+      <text x="18" y="58" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700" fill="#18202C">58 Thms · 5/5 Kernels</text>
+      <text x="18" y="81" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#505D70">34 [] · 24 [propext] · 41 pins · 6/6 neg fail</text>
     </g>
 
     <g transform="translate(460,94)">
@@ -52,8 +52,8 @@
     <g transform="translate(460,204)">
       <rect width="408" height="96" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
       <text x="18" y="26" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#C5221F">ANTI-GOODHART DUAL TCB</text>
-      <text x="18" y="58" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700" fill="#18202C">1.3630% (79 / 5,796 LOC)</text>
-      <text x="18" y="81" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#505D70">Vendor 22,500 LOC excl. · 0.2792% full-repo</text>
+      <text x="18" y="58" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="22" font-weight="700" fill="#18202C">1.4293% (86 / 6,017 LOC)</text>
+      <text x="18" y="81" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13" font-weight="500" fill="#505D70">Vendor 22,500 LOC excl. · 0.3016% full-repo</text>
     </g>
   </g>
 </svg>

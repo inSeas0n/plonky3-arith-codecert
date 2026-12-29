@@ -3,37 +3,37 @@
   "anti_goodhart_vendor_excluded": true,
   "tier1_cap_pct": 5.0,
   "ok": true,
-  "tier1_spec_loc": 79,
-  "project_owned_loc": 5796,
-  "full_repo_loc": 28296,
-  "verified_lean_loc": 2525,
-  "tier2_model_loc": 803,
-  "disjoint_proof_lean_loc": 1722,
-  "beta_audit": 0.01363,
+  "tier1_spec_loc": 86,
+  "project_owned_loc": 6017,
+  "full_repo_loc": 28517,
+  "verified_lean_loc": 2726,
+  "tier2_model_loc": 779,
+  "disjoint_proof_lean_loc": 1947,
+  "beta_audit": 0.014293,
   "four_strata_project_owned": {
-    "stratum1_tier1_security_spec_loc": 79,
-    "stratum2_tier2_models_loc": 803,
-    "stratum3_disjoint_proofs_loc": 1722,
-    "stratum4_safe_host_code_loc": 3192,
-    "project_owned_total_loc": 5796,
-    "tier1_pct_project_owned": 1.363,
+    "stratum1_tier1_security_spec_loc": 86,
+    "stratum2_tier2_models_loc": 779,
+    "stratum3_disjoint_proofs_loc": 1947,
+    "stratum4_safe_host_code_loc": 3205,
+    "project_owned_total_loc": 6017,
+    "tier1_pct_project_owned": 1.4293,
     "transitive_tier1_closure_modules": [
       "Plonky3ArithCodeCert.Spec.SecuritySpec",
       "Plonky3ArithCodeCert.Spec.Types"
     ],
-    "transitive_tier1_closure_loc": 143,
-    "transitive_tier1_pct_project_owned": 2.4672,
+    "transitive_tier1_closure_loc": 145,
+    "transitive_tier1_pct_project_owned": 2.4098,
     "partition_sum_exact": true
   },
   "strata_4_project_owned": {
-    "tier1_percent": 1.363,
-    "transitive_tier1_percent": 2.4672,
-    "project_owned_total_loc": 5796
+    "tier1_percent": 1.4293,
+    "transitive_tier1_percent": 2.4098,
+    "project_owned_total_loc": 6017
   },
   "five_strata_repo_sum": {
     "stratum5_vendored_canon_loc": 22500,
-    "five_strata_total_loc": 28296,
-    "tier1_pct_five_strata": 0.2792
+    "five_strata_total_loc": 28517,
+    "tier1_pct_five_strata": 0.3016
   },
   "security_scans": {
     "lean_holes_found": {},
@@ -52,13 +52,13 @@
     "stratum1_tier1_security_spec": [
       {
         "path": "lean/Plonky3ArithCodeCert/Spec/SecuritySpec.lean",
-        "loc": 79
+        "loc": 86
       }
     ],
     "stratum2_tier2_models": [
       {
         "path": "lean/Plonky3ArithCodeCert/Spec/DuplexChallengerModel.lean",
-        "loc": 152
+        "loc": 153
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Spec/FriVerifierModel.lean",
@@ -66,15 +66,15 @@
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Spec/Mersenne31Model.lean",
-        "loc": 41
+        "loc": 30
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Spec/Monty31Model.lean",
-        "loc": 55
+        "loc": 46
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Spec/Types.lean",
-        "loc": 64
+        "loc": 59
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Spec/VectorSchema.lean",
@@ -84,7 +84,7 @@
     "stratum3_disjoint_proofs": [
       {
         "path": "lean/Challenge.lean",
-        "loc": 237
+        "loc": 254
       },
       {
         "path": "lean/EmitGoldenVectors.lean",
@@ -96,11 +96,11 @@
       },
       {
         "path": "lean/VerifyAxioms.lean",
-        "loc": 113
+        "loc": 117
       },
       {
         "path": "lean/BugInjection/All.lean",
-        "loc": 41
+        "loc": 79
       },
       {
         "path": "lean/BugInjection/Mutants/M1_Mersenne31NonCanonicalP/Disproof.lean",
@@ -152,15 +152,15 @@
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Proofs/Compositional.lean",
-        "loc": 113
+        "loc": 130
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Proofs/DuplexChallengerProofs.lean",
-        "loc": 256
+        "loc": 289
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Proofs/FriVerifierProofs.lean",
-        "loc": 227
+        "loc": 343
       },
       {
         "path": "lean/Plonky3ArithCodeCert/Proofs/Mersenne31Proofs.lean",
@@ -178,11 +178,11 @@
       },
       {
         "path": "rust_harness/tests/bug_injection_witnesses.rs",
-        "loc": 148
+        "loc": 156
       },
       {
         "path": "rust_harness/tests/golden_vectors_parity.rs",
-        "loc": 340
+        "loc": 345
       },
       {
         "path": "scripts/audit_live_plonky3.py",
@@ -227,7 +227,7 @@
   "per_file": {
     "lean/Challenge.lean": {
       "stratum": "stratum3_disjoint_proofs",
-      "loc": 237
+      "loc": 254
     },
     "lean/EmitGoldenVectors.lean": {
       "stratum": "stratum3_disjoint_proofs",
@@ -239,11 +239,11 @@
     },
     "lean/VerifyAxioms.lean": {
       "stratum": "stratum3_disjoint_proofs",
-      "loc": 113
+      "loc": 117
     },
     "lean/BugInjection/All.lean": {
       "stratum": "stratum3_disjoint_proofs",
-      "loc": 41
+      "loc": 79
     },
     "lean/BugInjection/Mutants/M1_Mersenne31NonCanonicalP/Disproof.lean": {
       "stratum": "stratum3_disjoint_proofs",
@@ -295,15 +295,15 @@
     },
     "lean/Plonky3ArithCodeCert/Proofs/Compositional.lean": {
       "stratum": "stratum3_disjoint_proofs",
-      "loc": 113
+      "loc": 130
     },
     "lean/Plonky3ArithCodeCert/Proofs/DuplexChallengerProofs.lean": {
       "stratum": "stratum3_disjoint_proofs",
-      "loc": 256
+      "loc": 289
     },
     "lean/Plonky3ArithCodeCert/Proofs/FriVerifierProofs.lean": {
       "stratum": "stratum3_disjoint_proofs",
-      "loc": 227
+      "loc": 343
     },
     "lean/Plonky3ArithCodeCert/Proofs/Mersenne31Proofs.lean": {
       "stratum": "stratum3_disjoint_proofs",
@@ -315,7 +315,7 @@
     },
     "lean/Plonky3ArithCodeCert/Spec/DuplexChallengerModel.lean": {
       "stratum": "stratum2_tier2_models",
-      "loc": 152
+      "loc": 153
     },
     "lean/Plonky3ArithCodeCert/Spec/FriVerifierModel.lean": {
       "stratum": "stratum2_tier2_models",
@@ -323,19 +323,19 @@
     },
     "lean/Plonky3ArithCodeCert/Spec/Mersenne31Model.lean": {
       "stratum": "stratum2_tier2_models",
-      "loc": 41
+      "loc": 30
     },
     "lean/Plonky3ArithCodeCert/Spec/Monty31Model.lean": {
       "stratum": "stratum2_tier2_models",
-      "loc": 55
+      "loc": 46
     },
     "lean/Plonky3ArithCodeCert/Spec/SecuritySpec.lean": {
       "stratum": "stratum1_tier1_security_spec",
-      "loc": 79
+      "loc": 86
     },
     "lean/Plonky3ArithCodeCert/Spec/Types.lean": {
       "stratum": "stratum2_tier2_models",
-      "loc": 64
+      "loc": 59
     },
     "lean/Plonky3ArithCodeCert/Spec/VectorSchema.lean": {
       "stratum": "stratum2_tier2_models",
@@ -351,11 +351,11 @@
     },
     "rust_harness/tests/bug_injection_witnesses.rs": {
       "stratum": "stratum4_safe_host_code",
-      "loc": 148
+      "loc": 156
     },
     "rust_harness/tests/golden_vectors_parity.rs": {
       "stratum": "stratum4_safe_host_code",
-      "loc": 340
+      "loc": 345
     },
     "scripts/audit_live_plonky3.py": {
       "stratum": "stratum4_safe_host_code",

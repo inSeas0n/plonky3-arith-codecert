@@ -201,11 +201,41 @@ private theorem nat_pos_of_beq_zero_f {n : Nat} (h : Nat.beq n 0 = false) : 0 < 
   | zero => cases h
   | succ k => exact Nat.zero_lt_succ k
 
-/-- Tier-1 `DuplexFiatShamirBindingSpec` soundness, liveness, and rejection theorem. -/
+private theorem p3_add_mod_ne_self {a d p : Nat} (hpos : 0 < d) (hlt : d < p) :
+    (a + d) % p ≠ a % p := by
+  intro heq
+  have hp : 0 < p := Nat.lt_trans hpos hlt
+  have hr : a % p < p := Nat.mod_lt a hp
+  have h1 : (a % p + d) % p = a % p := by
+    have hstep : (a % p + d) % p = (a + d) % p := by
+      rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+    rw [hstep, heq]
+  cases Nat.decLt (a % p + d) p with
+  | isTrue hltSum =>
+      rw [Nat.mod_eq_of_lt hltSum] at h1
+      have h0 : d = 0 := Nat.add_left_cancel (by rw [Nat.add_zero]; exact h1)
+      rw [h0] at hpos
+      exact Nat.lt_irrefl 0 hpos
+  | isFalse hnotLt =>
+      have hge : p ≤ a % p + d := Nat.le_of_not_lt hnotLt
+      have hsubLt : a % p + d - p < p :=
+        Nat.sub_lt_left_of_lt_add hge (Nat.add_lt_add hr hlt)
+      rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hsubLt] at h1
+      have heq2 : a % p + d = a % p + p := by
+        have hadd := congrArg (· + p) h1
+        rw [Nat.sub_add_cancel hge] at hadd
+        exact hadd
+      have hdp : d = p := Nat.add_left_cancel heq2
+      rw [hdp] at hlt
+      exact Nat.lt_irrefl p hlt
+
+/-- Tier-1 `DuplexFiatShamirBindingSpec` soundness, liveness, and rejection theorem:
+    proves output-buffer clearing AND non-trivial modular capacity length-tag separation
+    `o.capLenTag = (prevCap + o.numAbsorbed) % prime ∧ o.capLenTag ≠ prevCap % prime`. -/
 theorem evalDuplexTransition_safe
-    (rate width numAbsorbed outputBufLenAfterObserve capLenTag : Nat) :
-    DuplexFiatShamirBindingSpec rate width numAbsorbed outputBufLenAfterObserve capLenTag
-      (evalDuplexTransition rate width numAbsorbed outputBufLenAfterObserve capLenTag) := by
+    (rate width numAbsorbed outputBufLenAfterObserve prevCap prime : Nat) :
+    DuplexFiatShamirBindingSpec rate width numAbsorbed outputBufLenAfterObserve prevCap prime
+      (evalDuplexTransition rate width numAbsorbed outputBufLenAfterObserve prevCap prime) := by
   unfold DuplexFiatShamirBindingSpec evalDuplexTransition
   dsimp only
   cases h1 : Nat.ble 1 numAbsorbed with
@@ -232,35 +262,41 @@ theorem evalDuplexTransition_safe
                      (fun _ => rfl)⟩
           | true =>
               have h3lt : rate < width := Nat.le_of_ble_eq_true h3
-              cases h4 : Nat.beq outputBufLenAfterObserve 0 with
+              cases h4 : Nat.blt rate prime with
               | false =>
-                  have hpos : 0 < outputBufLenAfterObserve := nat_pos_of_beq_zero_f h4
+                  have hge : prime ≤ rate := nat_le_of_blt_f h4
                   exact ⟨(fun o ho => by cases ho),
-                         (fun h => False.elim (Nat.lt_irrefl 0 (by rw [h.2.2.2] at hpos; exact hpos))),
+                         (fun h => False.elim (Nat.not_le_of_gt h.2.2.2.1 hge)),
                          (fun _ => rfl)⟩
               | true =>
-                  have h0 : outputBufLenAfterObserve = 0 := Nat.eq_of_beq_eq_true h4
-                  refine ⟨?_, ?_, ?_⟩
-                  · intro o ho
-                    cases ho
-                    exact ⟨rfl, h1le, h2le, h3lt, rfl⟩
-                  · intro _
-                    exact ⟨{ rate := rate, width := width, numAbsorbed := numAbsorbed,
-                             outputBufLenAfterObserve := 0, capLenTag := capLenTag }, rfl⟩
-                  · intro hbad
-                    cases hbad with
-                    | inl ha =>
-                        rw [ha] at h1le
-                        exact False.elim (Nat.not_le_of_gt (by decide : 0 < 1) h1le)
-                    | inr hb =>
-                        cases hb with
-                        | inl hc => exact False.elim (Nat.not_le_of_gt hc h2le)
-                        | inr hd =>
-                            cases hd with
-                            | inl he => exact False.elim (Nat.not_le_of_gt h3lt he)
-                            | inr hf =>
-                                rw [h0] at hf
-                                exact False.elim (Nat.lt_irrefl 0 hf)
+                  have h4lt : rate < prime := Nat.le_of_ble_eq_true h4
+                  cases h5 : Nat.beq outputBufLenAfterObserve 0 with
+                  | false =>
+                      have hpos : 0 < outputBufLenAfterObserve := nat_pos_of_beq_zero_f h5
+                      exact ⟨(fun o ho => by cases ho),
+                             (fun h => False.elim (Nat.lt_irrefl 0 (by rw [h.2.2.2.2] at hpos; exact hpos))),
+                             (fun _ => rfl)⟩
+                  | true =>
+                      have h0 : outputBufLenAfterObserve = 0 := Nat.eq_of_beq_eq_true h5
+                      have hneCap : (prevCap + numAbsorbed) % prime ≠ prevCap % prime :=
+                        p3_add_mod_ne_self h1le (Nat.lt_of_le_of_lt h2le h4lt)
+                      refine ⟨?_, ?_, ?_⟩
+                      · intro o ho
+                        cases ho
+                        exact ⟨rfl, h1le, h2le, h3lt, h4lt, rfl, hneCap⟩
+                      · intro _
+                        exact ⟨{ rate := rate, width := width, numAbsorbed := numAbsorbed,
+                                 outputBufLenAfterObserve := 0,
+                                 capLenTag := (prevCap + numAbsorbed) % prime }, rfl⟩
+                      · intro hbad
+                        rcases hbad with ha | hb | hc | hd | he
+                        · rw [ha] at h1le
+                          exact False.elim (Nat.not_le_of_gt (by decide : 0 < 1) h1le)
+                        · exact False.elim (Nat.not_le_of_gt hb h2le)
+                        · exact False.elim (Nat.not_le_of_gt h3lt hc)
+                        · exact False.elim (Nat.not_le_of_gt h4lt hd)
+                        · rw [h0] at he
+                          exact False.elim (Nat.lt_irrefl 0 he)
 
 /-- Operational `ConstellationCore.Protocol` reachability safety for `duplexObsSys`:
     every reachable state satisfies `noViolation st` (zero stale output survives `observe`). -/

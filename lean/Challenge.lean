@@ -3,7 +3,7 @@ import Plonky3ArithCodeCert
 /-!
 # Palomar Verification Challenge (`Challenge.lean`)
 
-Minimal-import challenge file restating 40 certified headline examples across
+Minimal-import challenge file restating 41 certified headline examples across
 Pillars P1–P5 (`Mersenne31`, `Monty31` BabyBear/KoalaBear, `DuplexChallenger`,
 `FRI Verifier`, Compositional crown + `ConstellationCore v3.0.0` bridges,
 144-vector parity, and all 4 `BugInjection` mutants `M1`–`M4`), with exact 1:1
@@ -93,10 +93,10 @@ example (a : Nat) :
     duplexAbsorbPrePerm { duplexInit DUPLEX_RATE DUPLEX_WIDTH BABYBEAR_P with inputBuf := [a % BABYBEAR_P, 0] } :=
   duplexAbsorb_babybear_separates_zero_extension a
 
-example (rate width numAbsorbed outputBufLenAfterObserve capLenTag : Nat) :
-    DuplexFiatShamirBindingSpec rate width numAbsorbed outputBufLenAfterObserve capLenTag
-      (evalDuplexTransition rate width numAbsorbed outputBufLenAfterObserve capLenTag) :=
-  evalDuplexTransition_safe rate width numAbsorbed outputBufLenAfterObserve capLenTag
+example (rate width numAbsorbed outputBufLenAfterObserve prevCap prime : Nat) :
+    DuplexFiatShamirBindingSpec rate width numAbsorbed outputBufLenAfterObserve prevCap prime
+      (evalDuplexTransition rate width numAbsorbed outputBufLenAfterObserve prevCap prime) :=
+  evalDuplexTransition_safe rate width numAbsorbed outputBufLenAfterObserve prevCap prime
 
 example : ∀ st, Reachable duplexObsSys st → noViolation st :=
   duplexObsSys_all_reachable_safe
@@ -116,6 +116,13 @@ example :
     foldSchedule [10, 6] 2 3 = [3, 1, 3, 1] ∧
     foldSchedule [4] 1 1 = [1, 1, 1] :=
   foldSchedule_reference_examples
+
+example (inputLogHeights : List Nat) (logFinalHeight maxLogArity : Nat)
+    (hmax : 1 ≤ maxLogArity)
+    (hdesc : List.Pairwise (fun x y => y < x) inputLogHeights) :
+    ∀ a, a ∈ foldSchedule inputLogHeights logFinalHeight maxLogArity →
+      1 ≤ a ∧ a ≤ maxLogArity :=
+  foldSchedule_mem_range inputLogHeights logFinalHeight maxLogArity hmax hdesc
 
 example (cfg : FriShapeConfig) (pf : FriProofShape) (numRounds : Nat) (hz : cfg.numQueries = 0) :
     evalFriVerifyShape cfg pf numRounds = none :=
@@ -154,33 +161,42 @@ example (tier1Loc projOwnedLoc vendorLoc : Nat)
 example : ¬ Plonky3DualTcbDominance 10 100 20000 :=
   antiGoodhart_gaming_control_rejected
 
-example (rawM31 prime mu x rate width numAbsorbed outBufLen capTag : Nat)
+example (rawM31 prime mu x rate width numAbsorbed outBufLen prevCap dupPrime : Nat)
+    (st : DuplexState) (obsVal a : Nat)
+    (hnotfull : st.inputBuf.length + 1 ≠ st.rate)
+    (hrate : 2 ≤ rate) (hwidth : rate < width) (hdupPrime : 2 < dupPrime)
     (cfg : FriShapeConfig) (pf : FriProofShape) (numRounds : Nat)
     (tier1Loc projOwnedLoc vendorLoc : Nat)
     (ht1 : 0 < tier1Loc) (hproj : tier1Loc * 20 ≤ projOwnedLoc) (hven : 0 < vendorLoc) :
     Plonky3EndToEndSafe
       rawM31 (evalMersenne31Deserialize rawM31)
       prime mu x (evalMontyReduce prime mu x)
-      rate width numAbsorbed outBufLen capTag
-      (evalDuplexTransition rate width numAbsorbed outBufLen capTag)
+      rate width numAbsorbed outBufLen prevCap dupPrime
+      (evalDuplexTransition rate width numAbsorbed outBufLen prevCap dupPrime)
+      (duplexObserve st obsVal).outputBuf
+      (duplexAbsorbPrePerm { duplexInit rate width dupPrime with inputBuf := [a % dupPrime] })
+      (duplexAbsorbPrePerm { duplexInit rate width dupPrime with inputBuf := [a % dupPrime, 0] })
       cfg pf numRounds (evalFriVerifyShape cfg pf numRounds)
       tier1Loc projOwnedLoc vendorLoc :=
-  plonky3_end_to_end_crown rawM31 prime mu x rate width numAbsorbed outBufLen capTag
+  plonky3_end_to_end_crown rawM31 prime mu x rate width numAbsorbed outBufLen prevCap dupPrime
+    st obsVal a hnotfull hrate hwidth hdupPrime
     cfg pf numRounds tier1Loc projOwnedLoc vendorLoc ht1 hproj hven
 
 example :
-    ∃ (rawM31 prime mu x rate width numAbsorbed outBufLen capTag numRounds : Nat)
+    ∃ (rawM31 prime mu x rate width numAbsorbed outBufLen prevCap dupPrime numRounds : Nat)
+      (observedOutBuf prePermSingle prePermZeroExt : List Nat)
       (cfg : FriShapeConfig) (pf : FriProofShape)
       (o1 : Mersenne31DeserOut) (o2 : MontyReduceOut)
       (o3 : DuplexTransitionOut) (o4 : FriVerifyOut),
       evalMersenne31Deserialize rawM31 = some o1 ∧
       evalMontyReduce prime mu x = some o2 ∧
-      evalDuplexTransition rate width numAbsorbed outBufLen capTag = some o3 ∧
+      evalDuplexTransition rate width numAbsorbed outBufLen prevCap dupPrime = some o3 ∧
       evalFriVerifyShape cfg pf numRounds = some o4 ∧
       Plonky3EndToEndSafe
         rawM31 (some o1)
         prime mu x (some o2)
-        rate width numAbsorbed outBufLen capTag (some o3)
+        rate width numAbsorbed outBufLen prevCap dupPrime (some o3)
+        observedOutBuf prePermSingle prePermZeroExt
         cfg pf numRounds (some o4)
         80 5000 22000 :=
   plonky3_crown_inhabited
@@ -286,7 +302,7 @@ example : allSlotsPass BugInjection.liveBugSlots = true :=
 #guard_msgs (whitespace := lax) in
 #print axioms Plonky3ArithCodeCert.Proofs.DuplexChallenger.duplexAbsorb_babybear_separates_zero_extension
 
-/-- info: 'Plonky3ArithCodeCert.Proofs.DuplexChallenger.evalDuplexTransition_safe' does not depend on any axioms -/
+/-- info: 'Plonky3ArithCodeCert.Proofs.DuplexChallenger.evalDuplexTransition_safe' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Plonky3ArithCodeCert.Proofs.DuplexChallenger.evalDuplexTransition_safe
 
@@ -305,6 +321,10 @@ example : allSlotsPass BugInjection.liveBugSlots = true :=
 /-- info: 'Plonky3ArithCodeCert.Proofs.FriVerifier.foldSchedule_reference_examples' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms Plonky3ArithCodeCert.Proofs.FriVerifier.foldSchedule_reference_examples
+
+/-- info: 'Plonky3ArithCodeCert.Proofs.FriVerifier.foldSchedule_mem_range' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Plonky3ArithCodeCert.Proofs.FriVerifier.foldSchedule_mem_range
 
 /-- info: 'Plonky3ArithCodeCert.Proofs.FriVerifier.evalFriVerifyShape_rejects_zero_queries' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in

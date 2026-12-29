@@ -18,7 +18,7 @@
     "lean4lean:incompatible_olean_header_v4.37.0"
   ],
   "site_root": "",
-  "include_staging": false,
+  "include_staging": true,
   "online": false,
   "total_repos": 1,
   "failed_repos": 0,
@@ -43,7 +43,7 @@
       "lean_total_files": 36,
       "lean_pos_files": 30,
       "lean_neg_files": 6,
-      "lean_pos_theorems": 1896,
+      "lean_pos_theorems": 1903,
       "comparator_hash": "ffdcd0d68ff27ed1ad99ef4513267c548b0fdfad4d8b3c7214e9405d27af2d6d",
       "kernels_passed": [
         "con-leche",
@@ -58,7 +58,7 @@
         "lean4lean:incompatible_olean_header_v4.37.0"
       ],
       "paranoid_checked_files": 1,
-      "paranoid_theorems_checked": 40,
+      "paranoid_theorems_checked": 41,
       "qed_leaf_status": "PASS_QED_LEAF",
       "qed_leaf_modules_checked": 16,
       "palomar_ready": true,
@@ -74,10 +74,10 @@
           "lean"
         ],
         "modules_scanned_count": 29,
-        "inspected_const_count": 520,
+        "inspected_const_count": 501,
         "inspected_theorem_count": 116,
-        "comparator_target_theorems": 40,
-        "comparator_found_theorems": 40,
+        "comparator_target_theorems": 41,
+        "comparator_found_theorems": 41,
         "trust_critical_count": 0,
         "cli_driver_only_count": 0,
         "readonly_verified": true

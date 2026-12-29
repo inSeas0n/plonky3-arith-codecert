@@ -3,7 +3,7 @@ import Plonky3ArithCodeCert
 /-!
 # Complete Axiom Audit (`VerifyAxioms.lean`)
 
-Audits all 56 public project-owned theorems across `Plonky3ArithCodeCert` and `BugInjection`
+Audits all 58 public project-owned theorems across `Plonky3ArithCodeCert` and `BugInjection`
 with exact `#guard_msgs (whitespace := lax) in #print axioms` pins (`<= {propext}`,
 `0 Classical.choice`, `0 Quot.sound`, `0 sorryAx`, `0 native_decide`).
 -/
@@ -74,7 +74,7 @@ with exact `#guard_msgs (whitespace := lax) in #print axioms` pins (`<= {propext
 /-- info: 'Plonky3ArithCodeCert.Proofs.DuplexChallenger.duplexAbsorb_babybear_separates_zero_extension' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Plonky3ArithCodeCert.Proofs.DuplexChallenger.duplexAbsorb_babybear_separates_zero_extension
-/-- info: 'Plonky3ArithCodeCert.Proofs.DuplexChallenger.evalDuplexTransition_safe' does not depend on any axioms -/
+/-- info: 'Plonky3ArithCodeCert.Proofs.DuplexChallenger.evalDuplexTransition_safe' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Plonky3ArithCodeCert.Proofs.DuplexChallenger.evalDuplexTransition_safe
 /-- info: 'Plonky3ArithCodeCert.Proofs.DuplexChallenger.duplexObsSys_all_reachable_safe' does not depend on any axioms -/
@@ -93,6 +93,12 @@ with exact `#guard_msgs (whitespace := lax) in #print axioms` pins (`<= {propext
 /-- info: 'Plonky3ArithCodeCert.Proofs.FriVerifier.foldSchedule_reference_examples' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms Plonky3ArithCodeCert.Proofs.FriVerifier.foldSchedule_reference_examples
+/-- info: 'Plonky3ArithCodeCert.Proofs.FriVerifier.foldScheduleFuel_mem_range' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Plonky3ArithCodeCert.Proofs.FriVerifier.foldScheduleFuel_mem_range
+/-- info: 'Plonky3ArithCodeCert.Proofs.FriVerifier.foldSchedule_mem_range' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Plonky3ArithCodeCert.Proofs.FriVerifier.foldSchedule_mem_range
 /-- info: 'Plonky3ArithCodeCert.Proofs.FriVerifier.evalFriVerifyShape_rejects_zero_queries' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms Plonky3ArithCodeCert.Proofs.FriVerifier.evalFriVerifyShape_rejects_zero_queries

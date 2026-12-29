@@ -3,8 +3,8 @@ import Plonky3ArithCodeCert.Spec.Types
 /-!
 # Tier-2 Executable Model: `p3-monty-31` (`monty-31/src/utils.rs`, `baby-bear`, `koala-bear`)
 
-Pure-`Init` executable mirror of `monty_reduce`, `to_monty`, `from_monty`, `add`,
-and `sub` for both `BabyBear` (`P = 2013265921`, `MU = 2281701377`) and
+Pure-`Init` executable mirror of `monty_reduce`, `to_monty`, `from_monty`, and
+Montgomery multiplication for both `BabyBear` (`P = 2013265921`, `MU = 2281701377`) and
 `KoalaBear` (`P = 2130706433`, `MU = 2164260865`).
 -/
 
@@ -56,19 +56,6 @@ def montyFromMonty (prime mu m : Nat) : Nat :=
 /-- Executable mirror of `MontyField31` multiplication `monty_reduce(a_m * b_m)`. -/
 def montyMulMonty (prime mu aMonty bMonty : Nat) : Nat :=
   montyReduceCore prime mu (aMonty * bMonty)
-
-/-- Executable mirror of `monty-31/src/utils.rs::add` on values in `[0, P)`. -/
-def montyAdd (prime a b : Nat) : Nat :=
-  let s := a + b
-  match Nat.ble prime s with
-  | true => s - prime
-  | false => s
-
-/-- Executable mirror of `monty-31/src/utils.rs::sub` on values in `[0, P)`. -/
-def montySub (prime a b : Nat) : Nat :=
-  match Nat.ble b a with
-  | true => a - b
-  | false => a + prime - b
 
 /-- Golden-vector evaluator for `MontyField31::Deserialize` (`raw < P`, canonical Montgomery form)
     paired with `from_monty` / `monty_reduce` check. -/

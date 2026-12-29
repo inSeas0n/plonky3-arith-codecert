@@ -10,8 +10,7 @@ namespace Plonky3ArithCodeCert.Spec
 /-- Mersenne31 prime `P = 2^31 - 1 = 0x7fff_ffff`. -/
 def MERSENNE31_P : Nat := 2147483647
 
-/-- Montgomery radix width (`32` bits) and radix `R = 2^32`. -/
-def MONTY_BITS : Nat := 32
+/-- Montgomery radix `R = 2^32`. -/
 def MONTY_R : Nat := 4294967296
 
 /-- BabyBear (`0x7800_0001 = 2^31 - 2^27 + 1`) and `MU = P^{-1} mod 2^32`. -/
@@ -36,12 +35,6 @@ inductive MontyFieldKind where
 structure Mersenne31DeserOut where
   canonicalVal : Nat
   isZeroAlias : Bool
-  deriving DecidableEq, Repr
-
-/-- Input request for `Monty31` Montgomery reduction. -/
-structure MontyReduceReq where
-  kind : MontyFieldKind
-  x : Nat
   deriving DecidableEq, Repr
 
 /-- Output witness of `Monty31::monty_reduce`. -/

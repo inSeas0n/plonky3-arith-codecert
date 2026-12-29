@@ -62,7 +62,7 @@
       "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M4_FRI_ZERO_QUERIES_OR_SHORT_OPENINGS']"
     }
   ],
-  "generated_utc": "2026-12-29T16:29:23Z",
+  "generated_utc": "2026-12-29T17:11:55Z",
   "gpu_vram_mib": 0,
   "read_only": true,
   "receipt_written": false,

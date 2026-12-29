@@ -45,6 +45,11 @@ fn eval_m31_deserialize(params: &Value) -> bool {
     let raw = params["raw"].as_u64().expect("raw u64") as u32;
     let json_res: Result<Mersenne31, _> = serde_json::from_str(&raw.to_string());
     let checked = <Mersenne31 as QuotientMap<u32>>::from_canonical_checked(raw);
+    assert_eq!(
+        json_res.is_ok(),
+        checked.is_some(),
+        "Mersenne31::Deserialize diverged from from_canonical_checked on raw={raw}"
+    );
     match (json_res, checked) {
         (Ok(m), Some(c)) => m.as_canonical_u32() == raw && c.as_canonical_u32() == raw,
         _ => false,

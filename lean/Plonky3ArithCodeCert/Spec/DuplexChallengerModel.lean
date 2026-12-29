@@ -144,14 +144,17 @@ def duplexSampleVec : Nat → DuplexState → List Nat
       let (v, st') := duplexSample st
       v :: duplexSampleVec k st'
 
-/-- Guarded Tier-2 evaluator for `DuplexFiatShamirBindingSpec`. -/
+/-- Guarded Tier-2 evaluator for `DuplexFiatShamirBindingSpec`:
+    enforces `1 <= numAbsorbed <= rate < width`, `rate < prime`, and `outputBufLenAfterObserve = 0`,
+    and computes `capLenTag := (prevCap + numAbsorbed) % prime` directly from state. -/
 def evalDuplexTransition
-    (rate width numAbsorbed outputBufLenAfterObserve capLenTag : Nat) :
+    (rate width numAbsorbed outputBufLenAfterObserve prevCap prime : Nat) :
     Option DuplexTransitionOut :=
   let cond :=
     Nat.ble 1 numAbsorbed &&
     Nat.ble numAbsorbed rate &&
     Nat.blt rate width &&
+    Nat.blt rate prime &&
     Nat.beq outputBufLenAfterObserve 0
   match cond with
   | true =>
@@ -160,7 +163,7 @@ def evalDuplexTransition
           width := width
           numAbsorbed := numAbsorbed
           outputBufLenAfterObserve := 0
-          capLenTag := capLenTag }
+          capLenTag := (prevCap + numAbsorbed) % prime }
   | false => none
 
 /-! ### Operational `ConstellationCore.Protocol.TransSys` for `DuplexChallenger` -/

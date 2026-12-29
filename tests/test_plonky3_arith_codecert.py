@@ -140,9 +140,9 @@ def test_verify_axioms_completeness_and_zero_choice_zero_quot() -> None:
     assert discovered == audited, (
         f"VerifyAxioms.lean drift: omitted={sorted(discovered - audited)}, extra={sorted(audited - discovered)}"
     )
-    assert len(audited) == 56
+    assert len(audited) == 58
 
-    for fname, expected_pins in (("VerifyAxioms.lean", 56), ("Challenge.lean", 40)):
+    for fname, expected_pins in (("VerifyAxioms.lean", 58), ("Challenge.lean", 41)):
         txt = (REPO_ROOT / "lean" / fname).read_text(encoding="utf-8")
         info_lines = [ln.strip() for ln in txt.splitlines() if ln.strip().startswith("/-- info: '")]
         assert len(info_lines) == expected_pins
@@ -160,7 +160,7 @@ def test_verify_axioms_completeness_and_zero_choice_zero_quot() -> None:
     ch_txt = (REPO_ROOT / "lean" / "Challenge.lean").read_text(encoding="utf-8")
     ch_examples = len(re.findall(r"^example\b", ch_txt, re.MULTILINE))
     ch_pins = len(re.findall(r"^#print\s+axioms\s+", ch_txt, re.MULTILINE))
-    assert ch_examples == ch_pins == 40
+    assert ch_examples == ch_pins == 41
 
 
 def test_comparator_parity_and_hash() -> None:

@@ -52,49 +52,64 @@ theorem antiGoodhart_gaming_control_rejected :
   have hle : 200 ≤ 100 := h.2.1
   exact Nat.not_le_of_lt (by decide : 100 < 200) hle
 
-/-- **Master Four-Pillar + Dual-TCB Compositional Crown**:
+/-- **Master Four-Pillar + Frozen-Heart + Dual-TCB Compositional Crown**:
     simultaneously certifies `Mersenne31` canonicality (`P1`), `Monty31` (`BabyBear` &
     `KoalaBear`) exact Montgomery reduction (`P2`), `DuplexChallenger` Frozen-Heart
-    defense (`P3`), FRI verifier shape/schedule/degree soundness (`P4`), and
-    Anti-Goodhart Dual-TCB dominance (`P5`) across arbitrary inputs. -/
+    defense (`P3`, binding tightened `DuplexFiatShamirBindingSpec` alongside concrete
+    `duplexObserve_clears_outputBuf` and `duplexAbsorb_separates_zero_extension`),
+    FRI verifier shape/schedule/degree soundness (`P4`), and Anti-Goodhart Dual-TCB
+    dominance (`P5`) across arbitrary inputs. -/
 theorem plonky3_end_to_end_crown
     (rawM31 : Nat)
     (prime mu x : Nat)
-    (rate width numAbsorbed outBufLen capTag : Nat)
+    (rate width numAbsorbed outBufLen prevCap dupPrime : Nat)
+    (st : DuplexState) (obsVal a : Nat)
+    (hnotfull : st.inputBuf.length + 1 ≠ st.rate)
+    (hrate : 2 ≤ rate) (hwidth : rate < width) (hdupPrime : 2 < dupPrime)
     (cfg : FriShapeConfig) (pf : FriProofShape) (numRounds : Nat)
     (tier1Loc projOwnedLoc vendorLoc : Nat)
     (ht1 : 0 < tier1Loc) (hproj : tier1Loc * 20 ≤ projOwnedLoc) (hven : 0 < vendorLoc) :
     Plonky3EndToEndSafe
       rawM31 (evalMersenne31Deserialize rawM31)
       prime mu x (evalMontyReduce prime mu x)
-      rate width numAbsorbed outBufLen capTag
-      (evalDuplexTransition rate width numAbsorbed outBufLen capTag)
+      rate width numAbsorbed outBufLen prevCap dupPrime
+      (evalDuplexTransition rate width numAbsorbed outBufLen prevCap dupPrime)
+      (duplexObserve st obsVal).outputBuf
+      (duplexAbsorbPrePerm { duplexInit rate width dupPrime with inputBuf := [a % dupPrime] })
+      (duplexAbsorbPrePerm { duplexInit rate width dupPrime with inputBuf := [a % dupPrime, 0] })
       cfg pf numRounds (evalFriVerifyShape cfg pf numRounds)
       tier1Loc projOwnedLoc vendorLoc :=
   ⟨evalMersenne31Deserialize_safe rawM31,
    evalMontyReduce_safe prime mu x,
-   evalDuplexTransition_safe rate width numAbsorbed outBufLen capTag,
+   evalDuplexTransition_safe rate width numAbsorbed outBufLen prevCap dupPrime,
+   duplexObserve_clears_outputBuf st obsVal hnotfull,
+   duplexAbsorb_separates_zero_extension a rate width dupPrime hrate hwidth hdupPrime,
    evalFriVerifyShape_safe cfg pf numRounds,
    (antiGoodhart_dualTcb_dominates tier1Loc projOwnedLoc vendorLoc ht1 hproj hven).1⟩
 
 /-- Concrete non-vacuity inhabitation witness demonstrating simultaneous live acceptance
     across all 4 Plonky3 Tier-2 evaluators (`Mersenne31`, `BabyBear` `Monty31`,
-    `DuplexChallenger`, `FRI Verifier`) and Anti-Goodhart Dual-TCB satisfaction. -/
+    `DuplexChallenger` Frozen-Heart clear + `[5]` vs `[5, 0]` separation, `FRI Verifier`)
+    and Anti-Goodhart Dual-TCB satisfaction. -/
 theorem plonky3_crown_inhabited :
-    ∃ (rawM31 prime mu x rate width numAbsorbed outBufLen capTag numRounds : Nat)
+    ∃ (rawM31 prime mu x rate width numAbsorbed outBufLen prevCap dupPrime numRounds : Nat)
+      (observedOutBuf prePermSingle prePermZeroExt : List Nat)
       (cfg : FriShapeConfig) (pf : FriProofShape)
       (o1 : Mersenne31DeserOut) (o2 : MontyReduceOut)
       (o3 : DuplexTransitionOut) (o4 : FriVerifyOut),
       evalMersenne31Deserialize rawM31 = some o1 ∧
       evalMontyReduce prime mu x = some o2 ∧
-      evalDuplexTransition rate width numAbsorbed outBufLen capTag = some o3 ∧
+      evalDuplexTransition rate width numAbsorbed outBufLen prevCap dupPrime = some o3 ∧
       evalFriVerifyShape cfg pf numRounds = some o4 ∧
       Plonky3EndToEndSafe
         rawM31 (some o1)
         prime mu x (some o2)
-        rate width numAbsorbed outBufLen capTag (some o3)
+        rate width numAbsorbed outBufLen prevCap dupPrime (some o3)
+        observedOutBuf prePermSingle prePermZeroExt
         cfg pf numRounds (some o4)
         80 5000 22000 := by
+  let st : DuplexState :=
+    { duplexInit DUPLEX_RATE DUPLEX_WIDTH BABYBEAR_P with outputBuf := [99] }
   let cfg : FriShapeConfig :=
     { numQueries := 2, logBlowup := 1, maxLogArity := 1,
       logFinalPolyLen := 0, committedMatrixCount := 1,
@@ -106,14 +121,19 @@ theorem plonky3_crown_inhabited :
   have h1 : evalMersenne31Deserialize 42 = some ⟨42, false⟩ := rfl
   have h2 : evalMontyReduce BABYBEAR_P BABYBEAR_MU 1 =
       some ⟨BABYBEAR_P, montyReduceCore BABYBEAR_P BABYBEAR_MU 1⟩ := rfl
-  have h3 : evalDuplexTransition DUPLEX_RATE DUPLEX_WIDTH 2 0 2 =
-      some ⟨DUPLEX_RATE, DUPLEX_WIDTH, 2, 0, 2⟩ := rfl
+  have h3 : evalDuplexTransition DUPLEX_RATE DUPLEX_WIDTH 2 0 7 BABYBEAR_P =
+      some ⟨DUPLEX_RATE, DUPLEX_WIDTH, 2, 0, (7 + 2) % BABYBEAR_P⟩ := rfl
   have h4 : evalFriVerifyShape cfg pf 3 = some ⟨2, 3, 1⟩ := rfl
-  refine ⟨42, BABYBEAR_P, BABYBEAR_MU, 1, DUPLEX_RATE, DUPLEX_WIDTH, 2, 0, 2, 3,
+  refine ⟨42, BABYBEAR_P, BABYBEAR_MU, 1, DUPLEX_RATE, DUPLEX_WIDTH, 2, 0, 7, BABYBEAR_P, 3,
+          (duplexObserve st 5).outputBuf,
+          duplexAbsorbPrePerm { duplexInit DUPLEX_RATE DUPLEX_WIDTH BABYBEAR_P with inputBuf := [5 % BABYBEAR_P] },
+          duplexAbsorbPrePerm { duplexInit DUPLEX_RATE DUPLEX_WIDTH BABYBEAR_P with inputBuf := [5 % BABYBEAR_P, 0] },
           cfg, pf, _, _, _, _, h1, h2, h3, h4, ?_⟩
   rw [← h1, ← h2, ← h3, ← h4]
   exact plonky3_end_to_end_crown 42 BABYBEAR_P BABYBEAR_MU 1
-    DUPLEX_RATE DUPLEX_WIDTH 2 0 2 cfg pf 3 80 5000 22000
+    DUPLEX_RATE DUPLEX_WIDTH 2 0 7 BABYBEAR_P st 5 5
+    (by decide) (by decide) (by decide) (by decide)
+    cfg pf 3 80 5000 22000
     (by decide) (by decide) (by decide)
 
 /-- Native `ConstellationCore.BugCert.AntiGoodhartDualTcbSpec` soundness bridge. -/

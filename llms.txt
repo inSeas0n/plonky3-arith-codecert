@@ -1,0 +1,17 @@
+# Plonky3ArithCodeCert — Pure-Init Lean 4.37.0 & Safe Rust Verification of Plonky3/Plonky3 Arithmetic, DuplexChallenger & FRI Verifier (0.8.0)
+> Real-code formal verification and 4/4 BugInjection campaign targeting Plonky3/Plonky3 at commit 0d803737b681774186cd283b1fd2d8e493655c82 (0.8.0, MIT OR Apache-2.0), natively consuming verbatim ConstellationCore v3.0.0.
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with Plonky3 maintainers, Polygon Labs / Polygon Zero, Succinct, Google LLC, Google DeepMind, or Alphabet Inc.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 30 positive modules (29 project + 1 vendored `ConstellationCoreSingle.lean` v3.0.0, 79/79 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 56 audited project public theorems (35 `[]`, 21 `[propext]`, 0 Classical.choice, 0 Quot.sound); 6 `ConstellationCore` pillars consumed (`20` refs, `0` duplicate candidates)
+- Palomar `lean/Challenge.lean`: 40 `example`s, 40 `#guard_msgs` pins (24 `[]`, 16 `[propext]`); 5/5 kernels `KERNEL_PARANOID` + Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled)
+- Live `#![forbid(unsafe_code)]` Rust C3/A Diffo parity: 144/144 vectors (72 accept / 72 reject, 36 per pillar, `r = 1.0`, 0 `unsafe`, `zero_day_embargo_triggered = false`)
+- `BugInjection/` & TempDir Reintro: 4/4 disproved (`0 sorry`, M1-M4) & 4/4 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`, `100%` direct public crate API)
+- Anti-Goodhart Dual TCB (41 files): Tier-1 79 LOC (`1.3630% <= 5.00%` of 5,796 project LOC; transitive 2.4672%) + Tier-2 803 + Proofs 1,722 + Host 3,192 = 5,796; + 22,500 vendor excluded = 28,296 full (`0.2792%`)
+- Controls & surface audit: 6/6 lowercase `lean/neg/neg_01..06_*.lean` fail (`rc = 1`); 25/25 `trust_audit` self-tests; 12/12 live guards (`23` pinned files, `0` unpatched)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/Plonky3ArithCodeCert/Spec/SecuritySpec.lean`: Palomar pins (40 examples, 40 pins) & 79-LOC Tier-1 spec (`P1`-`P5`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / modeling assumptions
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`, `SECURITY.md`: Deterministic `--strict` verifier, Palomar v0.4 metadata & disclosure policy

@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "target_crate": "plonky3",
+  "crate_version": "0.8.0",
+  "upstream_commit": "0d803737b681774186cd283b1fd2d8e493655c82",
+  "patch_cwd": "third_party/plonky3",
+  "verifier_cwd": ".",
+  "timeout_sec": 360,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "target",
+    "audits"
+  ],
+  "cases": [
+    {
+      "case_id": "M1",
+      "category": "Mutants",
+      "advisory": "MUTANT-MERSENNE31-NONCANONICAL-P",
+      "mode": "fail_detect",
+      "patch": "patches/m01_mersenne31_accept_noncanonical_p.diff",
+      "patch_cwd": "third_party/plonky3",
+      "patch_sha256": "dd252f43b1523a34d321a2c4cb093abd2c5cdd656a829690238a11a3f8322ed2",
+      "test_name": "m1_mersenne31_accept_noncanonical_p",
+      "expected_tokens": [
+        "WITNESS_M1_MERSENNE31_NONCANONICAL_P"
+      ],
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M1",
+        "--expected-token",
+        "WITNESS_M1_MERSENNE31_NONCANONICAL_P",
+        "--test-name",
+        "m1_mersenne31_accept_noncanonical_p"
+      ]
+    },
+    {
+      "case_id": "M2",
+      "category": "Mutants",
+      "advisory": "MUTANT-MONTY31-DROP-BORROW",
+      "mode": "fail_detect",
+      "patch": "patches/m02_monty31_drop_borrow_correction.diff",
+      "patch_cwd": "third_party/plonky3",
+      "patch_sha256": "4ad7e7cea3e7648ae9f81904666f404b01157b07404fc1637ca8ac42e8e4efcd",
+      "test_name": "m2_monty31_drop_borrow_correction",
+      "expected_tokens": [
+        "WITNESS_M2_MONTY31_DROP_BORROW"
+      ],
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M2",
+        "--expected-token",
+        "WITNESS_M2_MONTY31_DROP_BORROW",
+        "--test-name",
+        "m2_monty31_drop_borrow_correction"
+      ]
+    },
+    {
+      "case_id": "M3",
+      "category": "Mutants",
+      "advisory": "MUTANT-DUPLEX-FROZEN-HEART",
+      "mode": "fail_detect",
+      "patch": "patches/m03_duplex_skip_output_clear_and_len_tag.diff",
+      "patch_cwd": "third_party/plonky3",
+      "patch_sha256": "505858ba22c168c4749614b84c2df693713d93b45d1436fd92dcdbbaeaf4f6c8",
+      "test_name": "m3_duplex_skip_output_clear_and_len_tag",
+      "expected_tokens": [
+        "WITNESS_M3_DUPLEX_FROZEN_HEART"
+      ],
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M3",
+        "--expected-token",
+        "WITNESS_M3_DUPLEX_FROZEN_HEART",
+        "--test-name",
+        "m3_duplex_skip_output_clear_and_len_tag"
+      ]
+    },
+    {
+      "case_id": "M4",
+      "category": "Mutants",
+      "advisory": "MUTANT-FRI-ZERO-QUERIES-OR-SHORT-OPENINGS",
+      "mode": "fail_detect",
+      "patch": "patches/m04_fri_allow_zero_queries_or_short_openings.diff",
+      "patch_cwd": "third_party/plonky3",
+      "patch_sha256": "8c1f4a929e4967c584d0601c4cfbbd4b429bb0502fe2c1c13356378c1b2e42a4",
+      "test_name": "m4_fri_allow_zero_queries_or_short_openings",
+      "expected_tokens": [
+        "WITNESS_M4_FRI_ZERO_QUERIES_OR_SHORT_OPENINGS"
+      ],
+      "verifier_cwd": ".",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "M4",
+        "--expected-token",
+        "WITNESS_M4_FRI_ZERO_QUERIES_OR_SHORT_OPENINGS",
+        "--test-name",
+        "m4_fri_allow_zero_queries_or_short_openings"
+      ]
+    }
+  ]
+}

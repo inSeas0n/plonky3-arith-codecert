@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "lean_check_level": "KERNEL_PARANOID",
+  "paranoid": true,
+  "palomar_ready": true,
+  "check_git_hygiene": true,
+  "check_ux": true,
+  "kernels_passed": [
+    "con-leche",
+    "con-ron",
+    "lean-kernel-challenge",
+    "leanchecker-paranoid",
+    "nanoda_bin",
+    "qed-leaf",
+    "qed-leaf-exec-boundary"
+  ],
+  "kernels_skipped": [
+    "lean4lean:incompatible_olean_header_v4.37.0"
+  ],
+  "site_root": "",
+  "include_staging": false,
+  "online": false,
+  "total_repos": 1,
+  "failed_repos": 0,
+  "repos": [
+    {
+      "repo": "plonky3-arith-codecert",
+      "staging": true,
+      "repo_verified": true,
+      "doi_synced": true,
+      "sha256_policy": "full",
+      "sha256_verified": true,
+      "sha256_count": 96,
+      "git_hygiene_checked": true,
+      "git_hygiene_clean": true,
+      "ux_checked": true,
+      "ux_clean": true,
+      "readme_bytes": 7189,
+      "readme_badges": 6,
+      "readme_max_para_words": 73,
+      "llms_txt_bytes": 2390,
+      "lean_lexical_clean": true,
+      "lean_total_files": 36,
+      "lean_pos_files": 30,
+      "lean_neg_files": 6,
+      "lean_pos_theorems": 1896,
+      "comparator_hash": "ffdcd0d68ff27ed1ad99ef4513267c548b0fdfad4d8b3c7214e9405d27af2d6d",
+      "kernels_passed": [
+        "con-leche",
+        "con-ron",
+        "lean-kernel-challenge",
+        "leanchecker-paranoid",
+        "nanoda_bin",
+        "qed-leaf",
+        "qed-leaf-exec-boundary"
+      ],
+      "kernels_skipped": [
+        "lean4lean:incompatible_olean_header_v4.37.0"
+      ],
+      "paranoid_checked_files": 1,
+      "paranoid_theorems_checked": 40,
+      "qed_leaf_status": "PASS_QED_LEAF",
+      "qed_leaf_modules_checked": 16,
+      "palomar_ready": true,
+      "qed_leaf": {
+        "schema_version": "palomar.kernel7.qed_leaf.dual_ledger.v1",
+        "passed": true,
+        "verdict": "PASS_KERNEL7_QED_LEAF",
+        "outcome": "passed",
+        "pre_import_blocked": false,
+        "pre_import_initialize_clean": true,
+        "lean_env_inspected": true,
+        "lake_dirs_checked": [
+          "lean"
+        ],
+        "modules_scanned_count": 29,
+        "inspected_const_count": 520,
+        "inspected_theorem_count": 116,
+        "comparator_target_theorems": 40,
+        "comparator_found_theorems": 40,
+        "trust_critical_count": 0,
+        "cli_driver_only_count": 0,
+        "readonly_verified": true
+      },
+      "trust_profile": {
+        "checking_class": "C3",
+        "artifact_boundary": "A",
+        "profile": "C3/A"
+      },
+      "tex_files": 0,
+      "tex_thm_envs": 0,
+      "version": "1.0.0",
+      "violations": []
+    }
+  ],
+  "site_violations": []
+}

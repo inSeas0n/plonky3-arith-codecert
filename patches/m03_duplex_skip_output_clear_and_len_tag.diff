@@ -1,0 +1,23 @@
+diff --git a/challenger/src/duplex_challenger.rs b/challenger/src/duplex_challenger.rs
+--- a/challenger/src/duplex_challenger.rs
++++ b/challenger/src/duplex_challenger.rs
+@@ -101,8 +101,7 @@ impl<F, P, const WIDTH: usize, const RATE: usize> DuplexChallenger<F, P, WIDTH,
+         if num_absorbed > 0 {
+             // Clear the rate slots the inputs did not overwrite.
+             self.sponge_state[num_absorbed..RATE].fill(F::ZERO);
+-            // Bind the absorbed length into the first capacity element.
+-            self.sponge_state[RATE] += F::from_u8(num_absorbed as u8);
++            // MUTANT M3: capacity length-tag binding omitted.
+         }
+ 
+         // Apply the permutation.
+@@ -162,8 +161,7 @@ where
+     P: CryptographicPermutation<[F; WIDTH]>,
+ {
+     fn observe(&mut self, value: F) {
+-        // Any buffered output is now invalid.
+-        self.output_buffer.clear();
++        // MUTANT M3: stale output_buffer invalidation omitted.
+ 
+         self.input_buffer.push(value);
+ 

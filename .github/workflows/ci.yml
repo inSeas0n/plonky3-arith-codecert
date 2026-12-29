@@ -1,0 +1,111 @@
+name: Plonky3ArithCodeCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+
+jobs:
+  hygiene-lean-and-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv & Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust toolchain (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify LF hygiene & SHA256SUMS.txt
+        run: |
+          set -euo pipefail
+          if git ls-files -z | xargs -0 grep -lU $'\r'; then
+            echo "CRLF detected in tracked files" >&2
+            exit 1
+          fi
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Install elan & Lean 4.37.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4.37.0 & verify Challenge/VerifyAxioms/neg/emitter
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          lake build
+          lake env lean -DwarningAsError=true -Dwarn.sorry=true Challenge.lean
+          lake env lean -DwarningAsError=true -Dwarn.sorry=true VerifyAxioms.lean
+          lake exe emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+          for f in neg/neg_*.lean; do
+            if out=$(lake env lean -DwarningAsError=true -Dwarn.sorry=true "$f" 2>&1); then
+              echo "Negative control unexpectedly passed: $f" >&2
+              exit 1
+            fi
+            echo "$out" | grep -q "is false"
+          done
+
+      - name: Pin read-only upstream Plonky3 & warm offline Cargo cache
+        run: |
+          set -euo pipefail
+          mkdir -p third_party/plonky3
+          git -C third_party/plonky3 init
+          git -C third_party/plonky3 remote add origin https://github.com/Plonky3/Plonky3.git
+          git -C third_party/plonky3 fetch --depth 1 origin 0d803737b681774186cd283b1fd2d8e493655c82
+          git -C third_party/plonky3 checkout --detach FETCH_HEAD
+          uv run --no-project python scripts/pin_upstream.py --verify
+          cargo fetch --locked --manifest-path rust_harness/Cargo.toml
+
+      - name: Run live Rust parity (144/144), clean witnesses (4/4) & isolated TempDir Reintro (4/4)
+        run: |
+          set -euo pipefail
+          cargo test --offline --locked --manifest-path rust_harness/Cargo.toml --test golden_vectors_parity -- --test-threads=1
+          cargo test --offline --locked --manifest-path rust_harness/Cargo.toml --test bug_injection_witnesses -- --test-threads=1
+          uv run --no-project python scripts/run_cve_reintro.py
+
+      - name: Run trust_audit, verify_all, ruff & pytest
+        run: |
+          set -euo pipefail
+          uv run --no-project python scripts/trust_audit.py self-test
+          uv run --no-project python scripts/verify_all.py --strict --no-write
+          uv run --no-project --with ruff ruff check --no-cache scripts/ tests/
+          uv run --no-project --with pytest pytest tests/ -v -p no:cacheprovider
+
+  windows-pwsh-smoke:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv & Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust toolchain (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify trust_audit self-test & ruff on Windows pwsh
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          uv run --no-project python scripts/trust_audit.py self-test
+          uv run --no-project --with ruff ruff check --no-cache scripts/ tests/

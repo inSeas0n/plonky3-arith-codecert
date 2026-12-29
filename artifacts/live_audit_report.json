@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": "plonky3-arith-codecert",
+  "upstream_repo": "https://github.com/Plonky3/Plonky3",
+  "crate_version": "0.8.0",
+  "commit_sha": "0d803737b681774186cd283b1fd2d8e493655c82",
+  "disclosure_policy": "defensive_only_zero_dos_payloads",
+  "upstream_security_advisories_url": "https://github.com/Plonky3/Plonky3/security/advisories",
+  "checkout_present": true,
+  "audited_files_count": 8,
+  "pin_complete": true,
+  "missing_from_pin": [],
+  "sha_mismatches": [],
+  "total_checks": 12,
+  "passed_checks": 12,
+  "unpatched_findings": 0,
+  "cve_reintro_receipt_present": true,
+  "mutants_caught_verified": true,
+  "auto_embargo_latched": false,
+  "passed": true,
+  "checks": [
+    {
+      "check_id": "M1_deser",
+      "advisory": "MUTANT-MERSENNE31-NONCANONICAL-P",
+      "file": "mersenne-31/src/mersenne_31.rs",
+      "passed": true,
+      "detail": "Mersenne31::Deserialize strictly enforces val < P"
+    },
+    {
+      "check_id": "M1_checked",
+      "advisory": "MUTANT-MERSENNE31-NONCANONICAL-P",
+      "file": "mersenne-31/src/mersenne_31.rs",
+      "passed": true,
+      "detail": "Mersenne31::from_canonical_checked enforces int < ORDER_U32"
+    },
+    {
+      "check_id": "M2_reduce",
+      "advisory": "MUTANT-MONTY31-DROP-BORROW",
+      "file": "monty-31/src/utils.rs",
+      "passed": true,
+      "detail": "monty_reduce applies conditional borrow correction corr = if over { MP::PRIME } else { 0 }"
+    },
+    {
+      "check_id": "M2_babybear",
+      "advisory": "MUTANT-MONTY31-DROP-BORROW",
+      "file": "baby-bear/src/baby_bear.rs",
+      "passed": true,
+      "detail": "BabyBearParameters locks PRIME=0x78000001 and MONTY_MU=0x88000001"
+    },
+    {
+      "check_id": "M2_koalabear",
+      "advisory": "MUTANT-MONTY31-DROP-BORROW",
+      "file": "koala-bear/src/koala_bear.rs",
+      "passed": true,
+      "detail": "KoalaBearParameters locks PRIME=0x7f000001 and MONTY_MU=0x81000001"
+    },
+    {
+      "check_id": "M2_monty_deser",
+      "advisory": "MUTANT-MONTY31-DROP-BORROW",
+      "file": "monty-31/src/monty_31.rs",
+      "passed": true,
+      "detail": "MontyField31::Deserialize enforces val < FP::PRIME"
+    },
+    {
+      "check_id": "M3_len_tag",
+      "advisory": "MUTANT-DUPLEX-FROZEN-HEART",
+      "file": "challenger/src/duplex_challenger.rs",
+      "passed": true,
+      "detail": "DuplexChallenger::duplexing zero-fills trailing rate slots and binds capacity length tag"
+    },
+    {
+      "check_id": "M3_obs_clear",
+      "advisory": "MUTANT-DUPLEX-FROZEN-HEART",
+      "file": "challenger/src/duplex_challenger.rs",
+      "passed": true,
+      "detail": "DuplexChallenger::observe clears output_buffer before pushing input"
+    },
+    {
+      "check_id": "M4_zero_q",
+      "advisory": "MUTANT-FRI-ZERO-QUERIES-OR-SHORT-OPENINGS",
+      "file": "fri/src/verifier.rs",
+      "passed": true,
+      "detail": "verify_fri enforces ZeroQueries guard"
+    },
+    {
+      "check_id": "M4_params",
+      "advisory": "MUTANT-FRI-ZERO-QUERIES-OR-SHORT-OPENINGS",
+      "file": "fri/src/verifier.rs",
+      "passed": true,
+      "detail": "verify_fri enforces ZeroBlowup, ZeroFoldingArity, NoCommittedMatrices, GlobalMaxHeightTooLarge"
+    },
+    {
+      "check_id": "M4_openings",
+      "advisory": "MUTANT-FRI-ZERO-QUERIES-OR-SHORT-OPENINGS",
+      "file": "fri/src/verifier.rs",
+      "passed": true,
+      "detail": "verify_fri enforces CommitPhaseOpeningsCountMismatch and FinalPolyLengthMismatch"
+    },
+    {
+      "check_id": "M4_schedule",
+      "advisory": "MUTANT-FRI-ZERO-QUERIES-OR-SHORT-OPENINGS",
+      "file": "fri/src/config.rs",
+      "passed": true,
+      "detail": "fold_schedule enforces strictly decreasing heights and positive per-round arities"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Plonky3ArithCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Formal Verification Suite for Plonky3/Plonky3 Arithmetic, DuplexChallenger & FRI Verifier (0.8.0)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/plonky3-arith-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Rust",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Cargo Rust (#![forbid(unsafe_code)]) + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "Plonky3",
+    "ZK-STARK",
+    "FRI",
+    "Mersenne31",
+    "BabyBear",
+    "KoalaBear",
+    "Montgomery reduction",
+    "Fiat-Shamir",
+    "Lean 4",
+    "Rust",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification and #![forbid(unsafe_code)] Rust C3/A Diffo BugInjection suite for Plonky3/Plonky3 (0.8.0, commit 0d803737b681774186cd283b1fd2d8e493655c82, MIT OR Apache-2.0) consuming ConstellationCore v3.0.0 across 6 pillars (20 canon refs, 0 duplicate candidates): 56 audited project public theorems (35 zero-axiom [], 21 [propext], 0 Classical.choice, 0 Quot.sound), 40 Challenge.lean examples / 40 axiom pins (5/5 Palomar kernels, Kernel #6 PASS_TRUSTED_CLOSURE with 0 smuggled), 144/144 live parity vectors (72 accept + 72 reject, r = 1.0, 0 unsafe), 4/4 isolated TempDir BugInjection kills (M1-M4, live_repo_unchanged = true), 6/6 lowercase neg/ rejections, and 1.3630% Tier-1 Dual-TCB (79 / 5,796 project LOC; transitive closure 2.4672%; 28,296 full-repo LOC, 0.2792%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by the Plonky3 maintainers, Polygon Labs / Polygon Zero, Succinct, Google LLC, Google DeepMind, or Alphabet Inc."
+}

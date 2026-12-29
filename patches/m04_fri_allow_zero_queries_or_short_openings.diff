@@ -1,0 +1,21 @@
+diff --git a/fri/src/verifier.rs b/fri/src/verifier.rs
+--- a/fri/src/verifier.rs
++++ b/fri/src/verifier.rs
+@@ -550,7 +550,7 @@ where
+     // Reject a vacuous instance before any transcript work.
+     // With zero queries the per-query loop never runs.
+     // Any final polynomial would then pass.
+-    if params.num_queries == 0 {
++    if false && params.num_queries == 0 {
+         return Err(FriError::ZeroQueries);
+     }
+     // Reject rate-1 FRI: every length-N word is a degree-<N codeword, so an
+@@ -684,7 +684,7 @@ where
+     // Each of them zips the list against the schedule.
+     //
+     // A zip over a short list would skip the trailing rounds instead of failing.
+-    if proof.commit_phase_openings.len() != num_rounds {
++    if false && proof.commit_phase_openings.len() != num_rounds {
+         return Err(FriError::CommitPhaseOpeningsCountMismatch {
+             expected: num_rounds,
+             got: proof.commit_phase_openings.len(),

@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use Plonky3ArithCodeCert or its BugInjection disproof and safe Rust parity suite, please cite it as below."
+type: software
+title: "Plonky3ArithCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Formal Verification Suite for Plonky3/Plonky3 Arithmetic, DuplexChallenger & FRI Verifier (0.8.0)"
+version: "1.0.0"
+date-released: "2026-12-29"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/plonky3-arith-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "Plonky3"
+  - "ZK-STARK"
+  - "FRI"
+  - "Mersenne31"
+  - "BabyBear"
+  - "KoalaBear"
+  - "Montgomery reduction"
+  - "Fiat-Shamir"
+  - "Lean 4"
+  - "Rust"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and C3/A Diffo BugInjection disproof suite targeting Plonky3/Plonky3 (workspace 0.8.0, commit
+  0d803737b681774186cd283b1fd2d8e493655c82, MIT OR Apache-2.0) across five formal pillars
+  (Mersenne31 canonicality, universal Monty31 BabyBear/KoalaBear Montgomery reduction,
+  DuplexChallenger Frozen-Heart defense, FRI verifier shape/schedule/degree soundness, and
+  Compositional crown + Dual-TCB). Consumes verbatim vendored ConstellationCore v3.0.0 across 6
+  pillars (BugCert, CertComb, CryptoPrim, Protocol, TrustedClosure, WireJson; 20 canon refs, 0
+  duplicate candidates), proving 56 audited project-owned public theorems (35 zero-axiom [], 21
+  [propext], 0 Classical.choice, 0 Quot.sound), 40 anonymous Challenge.lean mirrors with 40
+  #guard_msgs axiom pins replayed across 5/5 independent Lean 4 kernels plus Kernel #6
+  PASS_TRUSTED_CLOSURE (0 smuggled), 6/6 lowercase semantic negative controls, 144/144 live
+  #![forbid(unsafe_code)] Rust differential parity vectors (72 accept + 72 reject, r = 1.0, 0
+  unsafe), 4/4 isolated TempDir BugInjection kills (M1-M4, live_repo_unchanged = true), and an
+  Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.3630% (79 / 5,796 project-owned LOC;
+  transitive closure 2.4672%; 0.2792% across 28,296 full-repo LOC including 22,500 LOC vendored
+  canon). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon
+  (XHigh); not affiliated with, endorsed by, or sponsored by the Plonky3 maintainers, Polygon
+  Labs / Polygon Zero, Succinct, Google LLC, Google DeepMind, or Alphabet Inc.

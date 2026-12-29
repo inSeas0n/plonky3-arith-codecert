@@ -1,0 +1,18 @@
+{
+  "bug_id": "M3",
+  "category": "Mutants",
+  "advisory_id": "MUTANT-DUPLEX-FROZEN-HEART",
+  "pillar": "P3",
+  "patch": "patches/m03_duplex_skip_output_clear_and_len_tag.diff",
+  "target_files": [
+    "challenger/src/duplex_challenger.rs"
+  ],
+  "lean_disproof": "BugInjection.Mutants.M3_DuplexSkipClearAndTag.buggy_not_safe",
+  "witness_token": "WITNESS_M3_DUPLEX_FROZEN_HEART",
+  "witness_input": {
+    "field": "baby_bear",
+    "prefix": [5],
+    "zero_extended": [5, 0]
+  },
+  "description": "Omits `output_buffer.clear()` in `observe()` and capacity length-tag binding in `duplexing()`, enabling stale output retention and `[a]` vs `[a, 0]` Fiat-Shamir collisions."
+}

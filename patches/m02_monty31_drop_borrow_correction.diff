@@ -1,0 +1,13 @@
+diff --git a/monty-31/src/utils.rs b/monty-31/src/utils.rs
+--- a/monty-31/src/utils.rs
++++ b/monty-31/src/utils.rs
+@@ -120,7 +120,8 @@ pub(crate) const fn monty_reduce<MP: MontyParameters>(x: u64) -> u32 {
+ 
+     let (x_sub_u, over) = x.overflowing_sub(u);
+     let x_sub_u_hi = (x_sub_u >> MP::MONTY_BITS) as u32;
+-    let corr = if over { MP::PRIME } else { 0 };
++    let _ = over;
++    let corr = 0u32;
+     x_sub_u_hi.wrapping_add(corr)
+ }
+ 

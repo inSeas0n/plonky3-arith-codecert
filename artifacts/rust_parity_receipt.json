@@ -1,0 +1,33 @@
+{
+  "accept_vectors": 72,
+  "checked_vectors": 144,
+  "forbid_unsafe_code": true,
+  "matched_vectors": 144,
+  "mismatches": [],
+  "passed": true,
+  "pearson_r": 1.0,
+  "pillars": {
+    "duplex_challenger": {
+      "matched": 36,
+      "total": 36
+    },
+    "fri_verifier": {
+      "matched": 36,
+      "total": 36
+    },
+    "mersenne31": {
+      "matched": 36,
+      "total": 36
+    },
+    "monty31": {
+      "matched": 36,
+      "total": 36
+    }
+  },
+  "reject_vectors": 72,
+  "schema_version": "plonky3-arith-rust-parity-v1",
+  "total_vectors": 144,
+  "upstream_commit": "0d803737b681774186cd283b1fd2d8e493655c82",
+  "upstream_repo": "https://github.com/Plonky3/Plonky3",
+  "zero_day_embargo_triggered": false
+}

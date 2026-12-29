@@ -1,0 +1,17 @@
+{
+  "bug_id": "M1",
+  "category": "Mutants",
+  "advisory_id": "MUTANT-MERSENNE31-NONCANONICAL-P",
+  "pillar": "P1",
+  "patch": "patches/m01_mersenne31_accept_noncanonical_p.diff",
+  "target_files": [
+    "mersenne-31/src/mersenne_31.rs"
+  ],
+  "lean_disproof": "BugInjection.Mutants.M1_Mersenne31NonCanonicalP.buggy_not_safe",
+  "witness_token": "WITNESS_M1_MERSENNE31_NONCANONICAL_P",
+  "witness_input": {
+    "raw_u32": 2147483647,
+    "prime_p": 2147483647
+  },
+  "description": "Relaxes `val < P` to `val <= P` in `Mersenne31::Deserialize`, accepting the non-canonical zero alias `2^31 - 1`."
+}

@@ -1,0 +1,19 @@
+{
+  "bug_id": "M2",
+  "category": "Mutants",
+  "advisory_id": "MUTANT-MONTY31-DROP-BORROW",
+  "pillar": "P2",
+  "patch": "patches/m02_monty31_drop_borrow_correction.diff",
+  "target_files": [
+    "monty-31/src/utils.rs"
+  ],
+  "lean_disproof": "BugInjection.Mutants.M2_Monty31DropBorrow.buggy_not_safe",
+  "witness_token": "WITNESS_M2_MONTY31_DROP_BORROW",
+  "witness_input": {
+    "field": "baby_bear",
+    "x": 1,
+    "prime": 2013265921,
+    "mu": 2281701377
+  },
+  "description": "Drops conditional borrow correction `corr = if over { MP::PRIME } else { 0 }` in `monty-31/src/utils.rs::monty_reduce`, corrupting outputs whenever `x < u`."
+}

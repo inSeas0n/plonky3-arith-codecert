@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Plonky3ArithCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Formal Verification Suite for Plonky3/Plonky3 Arithmetic, DuplexChallenger & FRI Verifier (0.8.0)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and C3/A Diffo BugInjection disproof suite targeting `Plonky3/Plonky3`
+    (`p3-mersenne-31`, `p3-monty-31`, `p3-baby-bear`, `p3-koala-bear`, `p3-challenger`, `p3-fri`)
+    pinned read-only at commit `0d803737b681774186cd283b1fd2d8e493655c82` (workspace `0.8.0`,
+    `MIT OR Apache-2.0`). Natively consumes verbatim vendored `ConstellationCore v3.0.0` across
+    6 pillars (`BugCert`, `CertComb`, `CryptoPrim`, `Protocol`, `TrustedClosure`, `WireJson`;
+    `20` canon refs, `0` duplicate candidates) to certify five pillars (`P1` Mersenne31 canonical
+    deserialization, `P2` universal Monty31 BabyBear/KoalaBear `monty_reduce` soundness and
+    roundtrip, `P3` DuplexChallenger Frozen-Heart output-buffer invalidation and capacity
+    length-tag separation, `P4` FRI verifier shape/schedule/degree soundness, `P5` Compositional
+    crown + Anti-Goodhart Dual-TCB). Across 30 positive Pure-Init Lean modules under `lean/`
+    (`lake_dir = "lean"`, 29 project-owned + 1 verbatim vendored `ConstellationCoreSingle.lean`,
+    79/79 Lake jobs), proves 56 audited project-owned public theorems (35 zero-axiom `[]`,
+    21 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`), restates 40 anonymous headline examples
+    with 40 `#guard_msgs` axiom pins (`24 []`, `16 [propext]`) in `lean/Challenge.lean`, achieves
+    Palomar Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled constants), refutes 6/6 lowercase
+    semantic negative controls (`lean/neg/neg_01..06_*.lean`), verifies 144/144 Lean-emitted
+    golden vectors against live unmodified `Plonky3` under `#![forbid(unsafe_code)]` Rust (`72`
+    accept + `72` reject, `pearson_r = 1.0`, `0` unsafe, `zero_day_embargo_triggered = false`),
+    catches 4/4 isolated `TemporaryDirectory()` mutants (`M1`–`M4`, `live_repo_unchanged = true`),
+    and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 1.3630% (79 / 5,796 project-owned
+    LOC; transitive closure 2.4672%; excluding 22,500 LOC vendored canon; 28,296 full-repo LOC,
+    0.2792%). Independently replayed across 5/5 Lean 4 kernels (`con-leche`, `con-ron`,
+    `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "94A60"
+    - "11T71"
+
+sources:
+  - title: "Plonky3/Plonky3: A toolkit for implementing polynomial IOPs (PIOPs), commit 0d803737b681774186cd283b1fd2d8e493655c82 (0.8.0)"
+    authors:
+      - "Plonky3 Contributors"
+    id: "https://github.com/Plonky3/Plonky3"
+    type: "software"
+    location: "mersenne-31/src/mersenne_31.rs, monty-31/src/utils.rs, monty-31/src/monty_31.rs, baby-bear/src/baby_bear.rs, koala-bear/src/koala_bear.rs, challenger/src/duplex_challenger.rs, fri/src/config.rs, fri/src/verifier.rs"
+    relationship: "formalizes"
+    license: "MIT OR Apache-2.0"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream commit 0d803737b681774186cd283b1fd2d8e493655c82 (23 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json). All 4 pillars achieve 144/144 live #![forbid(unsafe_code)] Rust parity (r = 1.0) and 4/4 isolated TempDir PASS_BUG_CAUGHT."
+  - title: "ConstellationCore v3.0.0: Shared Pure-Init Lean 4 Verification Canon"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448872"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon v3.0.0 (1,186,139 B, 22,500 stripped code LOC, SHA-256 0913be806d54483676e3aad9579486d5737421653eecd404dbee34c8b7ff178e), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v3.0.0 natively across BugCert, CertComb, CryptoPrim,
+      Protocol, TrustedClosure, and WireJson (20 canon refs, 0 duplicate candidates).
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml (v0.4),
+      and comparator.json convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        Palomar Kernel #6 `#trusted_closure` audit (`0` smuggled), 6/6 lowercase semantic negative
+        controls (`lean/neg/neg_01..06_*.lean`), executable Lean-to-Rust golden-vector parity
+        (144 vectors under `#![forbid(unsafe_code)]` Rust + live tampered mutant negative control),
+        4/4 `BugInjection/` machine-checked disproofs, isolated TempDir Rust mutant reintroduction
+        (`rust_harness/`, `patches/`, `scripts/run_cve_reintro.py`, `scripts/trust_audit.py`),
+        and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Cargo Rust verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, disproofs, negative controls, safe Rust parity checks,
+    isolated BugInjection runs, Kernel #6 closure audit, and 5-kernel replays (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were independently
+    machine-checked. Independent personal research by Jordan D. Endres; not affiliated with,
+    endorsed by, or sponsored by the Plonky3 maintainers, Polygon Labs / Polygon Zero, Succinct,
+    Google LLC, Google DeepMind, or Alphabet Inc.
+
+status:
+  scope: >-
+    Covers 30 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 29
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean` v3.0.0; 79/79
+    Lake jobs, 0 `sorry`, 0 Mathlib), 6 lowercase semantic negative controls
+    (`lean/neg/neg_01..06_*.lean`), 4 surgical unified Rust diffs (`patches/m01..m04_*.diff`),
+    and a `#![forbid(unsafe_code)]` Cargo parity & witness harness (`rust_harness/`).
+    `lean/VerifyAxioms.lean` audits all 56 project-owned public theorems (35 zero-axiom `[]`,
+    21 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`). `lean/Challenge.lean` restates 40
+    anonymous headline examples and axiom-pins 40 flagship theorems (24 zero-axiom `[]`, 16
+    `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "Plonky3ArithCodeCert.Proofs.Compositional.plonky3_end_to_end_crown"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Compositional.plonky3_crown_inhabited"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Compositional.antiGoodhart_dualTcb_dominates"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Compositional.plonky3_trustedClosure_qedLeaf_bridge"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Mersenne31.mersenne31_canonical_unique"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Mersenne31Proofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Mersenne31.evalMersenne31Deserialize_safe"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Mersenne31Proofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Monty31.montyReduceCore_sound"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Monty31Proofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Monty31.babybear_monty_reduce_sound"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Monty31Proofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Monty31.koalabear_monty_reduce_sound"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Monty31Proofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Monty31.monty_roundtrip_canonical"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Monty31Proofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.Monty31.evalMontyReduce_safe"
+      file: "lean/Plonky3ArithCodeCert/Proofs/Monty31Proofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.DuplexChallenger.duplexObserve_clears_outputBuf"
+      file: "lean/Plonky3ArithCodeCert/Proofs/DuplexChallengerProofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.DuplexChallenger.duplexAbsorb_separates_zero_extension"
+      file: "lean/Plonky3ArithCodeCert/Proofs/DuplexChallengerProofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.DuplexChallenger.evalDuplexTransition_safe"
+      file: "lean/Plonky3ArithCodeCert/Proofs/DuplexChallengerProofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.DuplexChallenger.duplexObsSys_all_reachable_safe"
+      file: "lean/Plonky3ArithCodeCert/Proofs/DuplexChallengerProofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.FriVerifier.evalFriVerifyShape_safe"
+      file: "lean/Plonky3ArithCodeCert/Proofs/FriVerifierProofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Proofs.FriVerifier.friObsSys_all_reachable_safe"
+      file: "lean/Plonky3ArithCodeCert/Proofs/FriVerifierProofs.lean"
+      sorry_count: 0
+    - declaration: "Plonky3ArithCodeCert.Spec.allGoldenVectors_parity_certified"
+      file: "lean/Plonky3ArithCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.all_four_bugs_disproved"
+      file: "lean/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.liveBugSlots_all_pass"
+      file: "lean/BugInjection/All.lean"
+      sorry_count: 0

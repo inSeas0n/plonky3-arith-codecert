@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "canon_name": "ConstellationCore",
+  "canon_version": "3.0.0",
+  "concept_doi": "10.5281/zenodo.25448872",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "sha256": "0913be806d54483676e3aad9579486d5737421653eecd404dbee34c8b7ff178e",
+  "bytes": 1186139,
+  "excluded_from_tier1": true
+}

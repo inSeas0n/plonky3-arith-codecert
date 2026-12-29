@@ -1,0 +1,48 @@
+{
+  "title": "Plonky3ArithCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Formal Verification Suite for Plonky3/Plonky3 Arithmetic, DuplexChallenger & FRI Verifier (0.8.0)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and <code>C3/A</code> Diffo <code>BugInjection/</code> disproof suite targeting <code>Plonky3/Plonky3</code> (<code>p3-mersenne-31</code>, <code>p3-monty-31</code>, <code>p3-baby-bear</code>, <code>p3-koala-bear</code>, <code>p3-challenger</code>, <code>p3-fri</code>) pinned read-only at commit <code>0d803737b681774186cd283b1fd2d8e493655c82</code> (workspace <code>0.8.0</code>, <code>MIT OR Apache-2.0</code>). Consuming verbatim vendored <code>ConstellationCore v3.0.0</code> across 6 pillars (<code>BugCert</code>, <code>CertComb</code>, <code>CryptoPrim</code>, <code>Protocol</code>, <code>TrustedClosure</code>, <code>WireJson</code>; <code>20</code> canon refs, <code>0</code> duplicate candidates), <code>Plonky3ArithCodeCert</code> formally certifies <code>Mersenne31</code> canonical deserialization (<code>M1</code>), universal <code>BabyBear</code> &amp; <code>KoalaBear</code> <code>monty_reduce</code> soundness and roundtrip over <code>[0, 2^32 * P)</code> (<code>M2</code>), <code>DuplexChallenger</code> Frozen-Heart output-buffer invalidation and capacity length-tag binding (<code>M3</code>), and <code>verify_fri</code> parameter/schedule/degree guards (<code>M4</code>).</p><p>Across 30 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (29 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code> v3.0.0, 79/79 Lake jobs), the campaign proves <strong>56</strong> audited project-owned public theorems (<strong>35</strong> zero-axiom <code>[]</code>, <strong>21</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>), <strong>40</strong> anonymous headline examples with <strong>40</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>) plus Kernel #6 <code>PASS_TRUSTED_CLOSURE</code> (<code>0</code> smuggled), <strong>6/6</strong> lowercase semantic negative controls under <code>lean/neg/</code>, <strong>144/144</strong> live <code>#![forbid(unsafe_code)]</code> Rust differential parity vectors (<code>72</code> accept + <code>72</code> reject, <code>pearson_r = 1.0</code>, 0 <code>unsafe</code>), and <strong>4/4</strong> isolated <code>TemporaryDirectory()</code> <code>BugInjection</code> kills (<code>M1</code>–<code>M4</code>, <code>live_repo_unchanged = true</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>1.3630%</strong> (79 / 5,796 project-owned code LOC; transitive closure 2.4672%; excluding 22,500 LOC vendored canon; 5-strata repo total 28,296 LOC, full-repo ratio 0.2792%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, disproofs, negative controls, safe Rust parity checks, isolated BugInjection runs, Kernel #6 closure audit, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the Plonky3 maintainers, Polygon Labs / Polygon Zero, Succinct, Google LLC, Google DeepMind, or Alphabet Inc. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "Plonky3",
+    "ZK-STARK",
+    "FRI",
+    "Mersenne31",
+    "BabyBear",
+    "KoalaBear",
+    "Montgomery reduction",
+    "Fiat-Shamir",
+    "Lean 4",
+    "Rust",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/Plonky3/Plonky3",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

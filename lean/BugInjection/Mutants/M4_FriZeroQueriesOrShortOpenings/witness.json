@@ -1,0 +1,18 @@
+{
+  "bug_id": "M4",
+  "category": "Mutants",
+  "advisory_id": "MUTANT-FRI-ZERO-QUERIES-OR-SHORT-OPENINGS",
+  "pillar": "P4",
+  "patch": "patches/m04_fri_allow_zero_queries_or_short_openings.diff",
+  "target_files": [
+    "fri/src/verifier.rs"
+  ],
+  "lean_disproof": "BugInjection.Mutants.M4_FriZeroQueriesOrShortOpenings.buggy_not_safe",
+  "witness_token": "WITNESS_M4_FRI_ZERO_QUERIES_OR_SHORT_OPENINGS",
+  "witness_input": {
+    "num_queries": 0,
+    "commit_openings_len": 2,
+    "expected_rounds": 3
+  },
+  "description": "Bypasses `ZeroQueries` and `CommitPhaseOpeningsCountMismatch` guards in `fri/src/verifier.rs::verify_fri`."
+}

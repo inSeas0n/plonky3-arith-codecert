@@ -1,0 +1,12 @@
+diff --git a/mersenne-31/src/mersenne_31.rs b/mersenne-31/src/mersenne_31.rs
+--- a/mersenne-31/src/mersenne_31.rs
++++ b/mersenne-31/src/mersenne_31.rs
+@@ -226,7 +226,7 @@ impl<'a> Deserialize<'a> for Mersenne31 {
+         };
+         // Reject non-canonical encodings so a proof cannot be re-encoded without the witness.
+         // `val == P` is field-equal to 0, so only `[0, P)` is canonical.
+-        if val < P {
++        if val <= P {
+             Ok(Self::new_reduced(val))
+         } else {
+             Err(D::Error::custom("Value is out of range"))
